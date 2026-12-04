@@ -117,6 +117,10 @@ tevoren).
 
 ## Wanneer kan er besteld worden?
 
+Bovenaan de app telt een grote **countdown** af tot de deadline (vrijdag 10:30): in het laatste uur oranje,
+in de laatste 10 minuten roze. Na 10:30 staat er dat de deadline voorbij is (zonder de stille uitloop tot 11:00 te noemen),
+na de lunch telt hij af naar de volgende vrijdag. Zet de beheerder bestellen open of dicht, dan staat dat erin.
+
 Alleen op **vrijdag**. Collega's zien overal **10:30** als deadline, maar achter de schermen kan het tot **11:00**,
 zodat een laatkomer er nog bij kan. Daarna, en op elke andere dag, weigert het script nieuwe bestellingen. De app
 laat dan zien "📅 Bestellen kan op vrijdag tot 10:30" of "🔒 Bestellen kon vandaag tot 10:30". Rondkijken en een

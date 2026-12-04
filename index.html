@@ -242,6 +242,29 @@
         }
         .chip.aftellen { font-weight: 600; }
         .chip.aftellen strong { color: var(--sun); font-variant-numeric: tabular-nums; }
+
+        /* Countdown tot de besteldeadline */
+        .besteltimer { --accent: var(--mint); width: min(520px, 100%); margin: 22px auto 0; padding: 14px 18px 16px; border-radius: var(--radius);
+                       background: var(--kaart); border: 1px solid var(--border); box-shadow: var(--shadow); }
+        .besteltimer .bt-kop { font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .besteltimer .bt-vakken { display: flex; justify-content: center; align-items: flex-start; gap: 6px; margin: 10px 0 6px; }
+        .besteltimer .bt-vak { min-width: 70px; padding: 8px 6px 6px; border-radius: 16px; background: rgba(0, 0, 0, 0.25); border: 1px solid var(--border); }
+        .besteltimer .bt-vak b { display: block; font-family: 'Fredoka', sans-serif; font-size: 38px; line-height: 1; color: var(--accent);
+                                 font-variant-numeric: tabular-nums; transition: color 0.4s; }
+        .besteltimer .bt-vak small { display: block; margin-top: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+        .besteltimer .bt-dubbel { font-family: 'Fredoka', sans-serif; font-size: 30px; color: var(--muted); padding-top: 8px; }
+        .besteltimer .bt-voet { font-size: 13px; color: var(--muted); }
+        .besteltimer .bt-voet strong { color: var(--text); }
+        .besteltimer .bt-melding { font-family: 'Fredoka', sans-serif; font-size: 22px; margin: 8px 0 4px; }
+        .besteltimer.bijna { --accent: var(--orange); border-color: rgba(255, 122, 47, 0.6); }
+        .besteltimer.nu { --accent: var(--hot); border-color: var(--hot); animation: timerKlop 1s ease-in-out infinite; }
+        .besteltimer.voorbij { border-color: var(--danger); }
+        @keyframes timerKlop { 50% { box-shadow: 0 0 0 6px rgba(255, 61, 129, 0.25), var(--shadow); } }
+        @media (max-width: 520px) {
+            .besteltimer .bt-vak { min-width: 0; flex: 1; }
+            .besteltimer .bt-vak b { font-size: 30px; }
+            .besteltimer .bt-dubbel { font-size: 24px; }
+        }
         .chip.fout { border-color: var(--danger); color: #ffd0d6; }
         .stip {
             width: 8px;
@@ -1182,10 +1205,23 @@
         <h1><span class="verloop-tekst">Vrijdag = Frietdag</span> <span class="hero-emoji">🍔</span></h1>
         <p>Kies je favorieten van Cafetaria Family, zet je naam erbij en wij regelen de rest. Smakelijk!</p>
         <div class="hero-chips">
-            <span class="chip aftellen" id="aftellen">⏳ Even rekenen…</span>
+            <span class="chip aftellen verborgen" id="aftellen"></span>
             <span class="chip" id="statusBanner">🔄 Menukaart laden…</span>
             <span class="chip fout verborgen" id="geslotenBanner">🔒 De bestellijst van vandaag is gesloten</span>
             <button class="chip chip-knop verborgen" id="vorigeKnop" onclick="bestelVorigeKeer()">🔁 Hetzelfde als vorige keer</button>
+        </div>
+        <div class="besteltimer" id="besteltimer" role="timer" aria-live="off">
+            <div class="bt-kop" id="btKop">⏰ Bestellen sluit over</div>
+            <div class="bt-vakken" id="btVakken">
+                <div class="bt-vak" id="btDagVak"><b id="btD">0</b><small>dagen</small></div>
+                <div class="bt-vak"><b id="btU">00</b><small>uur</small></div>
+                <span class="bt-dubbel">:</span>
+                <div class="bt-vak"><b id="btM">00</b><small>min</small></div>
+                <span class="bt-dubbel">:</span>
+                <div class="bt-vak"><b id="btS">00</b><small>sec</small></div>
+            </div>
+            <div class="bt-melding verborgen" id="btMelding"></div>
+            <div class="bt-voet" id="btVoet"></div>
         </div>
     </header>
 
@@ -1445,26 +1481,68 @@
             document.getElementById('deadlineTekst').innerHTML = `⏰ Nog <strong>${tijd}</strong> om te bestellen (tot ${klok}).${mandje}`;
         }
 
+        // De countdown tot de deadline die collega's zien (vrijdag 10:30). Na 10:30 kan het stilletjes nog even:
+        // dat zegt de timer niet, hij meldt alleen dat de deadline voorbij is.
+        function updateBestelTimer(nu) {
+            const blok = document.getElementById('besteltimer');
+            const zetKlasse = k => { blok.className = 'besteltimer' + (k ? ' ' + k : ''); };
+            const melding = (kop, tekst, voet, klasse) => {
+                zetKlasse(klasse);
+                document.getElementById('btKop').textContent = kop;
+                document.getElementById('btVakken').classList.add('verborgen');
+                const m = document.getElementById('btMelding');
+                m.textContent = tekst; m.classList.toggle('verborgen', !tekst);
+                document.getElementById('btVoet').innerHTML = voet;
+            };
+            const klok = d => `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`;
+            const dagNaam = d => d.toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
+
+            // Door de beheerder vandaag opengezet: geen vaste deadline
+            if (handmatigOpen && !bestellenGesloten) return melding('🟢 Extra bestelronde', 'Bestellen staat vandaag open', 'De beheerder heeft bestellen vandaag opengezet.', '');
+            // Door de beheerder vandaag dichtgezet (op vrijdag voor de deadline)
+            if (bestellenGesloten && geslotenReden === 'beheer') return melding('🔒 Bestellen is gesloten', 'De bestellijst is dicht', 'De beheerder heeft bestellen voor vandaag gesloten.', 'voorbij');
+
+            const deadline = new Date(nu);
+            deadline.setHours(BESTELLEN_TOT.uur, BESTELLEN_TOT.minuut, 0, 0);
+            const isVrijdag = nu.getDay() === 5;
+            // Vrijdag na 10:30: de deadline is voorbij (tot de lunch erop zit)
+            if (isVrijdag && nu >= deadline && nu.getHours() < 14) {
+                return melding('⌛ De deadline is voorbij', bestellenGesloten ? 'Bestellen is dicht voor vandaag' : 'Het is na ' + klok(deadline),
+                    nu.getHours() < 12 ? 'Om <strong>12:00</strong> is het lunchtijd. 🍟' : 'Eet smakelijk! Volgende ronde: vrijdag om ' + klok(deadline) + '.', 'voorbij');
+            }
+            // Aftellen tot de eerstvolgende vrijdag 10:30
+            const doel = new Date(deadline);
+            doel.setDate(nu.getDate() + ((5 - nu.getDay() + 7) % 7));
+            if (doel <= nu) doel.setDate(doel.getDate() + 7);
+            const s = Math.max(0, Math.floor((doel - nu) / 1000));
+            const d = Math.floor(s / 86400), u = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+            const pad = n => String(n).padStart(2, '0');
+            zetKlasse(s <= 10 * 60 ? 'nu' : s <= 60 * 60 ? 'bijna' : '');
+            document.getElementById('btKop').textContent = s <= 10 * 60 ? '🔥 Laatste kans! Bestellen sluit over' : '⏰ Bestellen sluit over';
+            document.getElementById('btVakken').classList.remove('verborgen');
+            document.getElementById('btMelding').classList.add('verborgen');
+            document.getElementById('btDagVak').classList.toggle('verborgen', d === 0);
+            document.getElementById('btD').textContent = d;
+            document.getElementById('btU').textContent = pad(u);
+            document.getElementById('btM').textContent = pad(m);
+            document.getElementById('btS').textContent = pad(sec);
+            const wanneer = doel.toDateString() === nu.toDateString() ? 'vandaag' : dagNaam(doel);
+            document.getElementById('btVoet').innerHTML = `Deadline: <strong>${wanneer} om ${klok(doel)}</strong>`;
+            blok.setAttribute('aria-label', `Bestellen sluit over ${d ? d + ' dagen, ' : ''}${u} uur en ${m} minuten`);
+        }
+
         function updateAftellen() {
             const nu = new Date();
             updateDeadline(nu);
+            updateBestelTimer(nu);
             // Staat de app nog open als het 11:00 wordt, dan gaat bestellen hier ook dicht (behalve als de beheerder hem opende)
             const echtDicht = new Date(nu);
             echtDicht.setHours(BESTELLEN_ECHT_TOT.uur, BESTELLEN_ECHT_TOT.minuut, 0, 0);
             if (GOOGLE_SCRIPT_URL && !bestellenGesloten && !handmatigOpen && nu.getDay() === 5 && nu >= echtDicht) zetBestellenGesloten('tijd');
             const el = document.getElementById('aftellen');
-            if (nu.getDay() === 5 && nu.getHours() >= 12 && nu.getHours() < 17) {
-                el.innerHTML = '🎉 <strong>Het is vrijdag!</strong> Eet smakelijk';
-                return;
-            }
-            const doel = new Date(nu);
-            doel.setHours(12, 0, 0, 0);
-            doel.setDate(nu.getDate() + ((5 - nu.getDay() + 7) % 7));
-            if (doel <= nu) doel.setDate(doel.getDate() + 7);
-            const s = Math.floor((doel - nu) / 1000);
-            const d = Math.floor(s / 86400), u = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
-            const pad = n => String(n).padStart(2, '0');
-            el.innerHTML = `⏳ Nog <strong>${d > 0 ? d + 'd ' : ''}${pad(u)}:${pad(m)}:${pad(sec)}</strong> tot de vrijdaglunch`;
+            const lunch = nu.getDay() === 5 && nu.getHours() >= 12 && nu.getHours() < 17;
+            el.classList.toggle('verborgen', !lunch);
+            if (lunch) el.innerHTML = '🎉 <strong>Het is vrijdag!</strong> Eet smakelijk';
         }
 
         window.onload = function() {
