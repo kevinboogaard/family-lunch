@@ -1,6 +1,6 @@
 {
- "opgehaald": "2026-11-26T15:51:48.040Z",
- "geldigVanaf": "2026-11-26T12:45:02.6197849",
+ "opgehaald": "2026-12-04T06:25:20.206Z",
+ "geldigVanaf": "2026-11-28T12:15:02.6993642",
  "bron": "e-food.nl",
  "producten": [
   {
@@ -2549,22 +2549,22 @@
    "fotoGroot": "https://ntf.blob.core.windows.net/pictures/2-635951108101809511.jpg"
   },
   {
-   "id": 516297,
-   "menuItemId": 4516516,
+   "id": 540009,
+   "menuItemId": 4571654,
    "cat": "Broodjes",
    "sub": "Belegde broodjes",
-   "name": "Broodje Kipfilet",
-   "desc": "",
-   "price": 3.45,
+   "name": "Broodje Hummus",
+   "desc": "pompoenhummus met sla, tomaat, komkommer",
+   "price": 3.35,
    "statiegeld": 0,
-   "vragenSetID": 107490,
+   "vragenSetID": 118133,
    "extraSets": [],
    "foto": null,
    "fotoGroot": null
   },
   {
    "id": 516299,
-   "menuItemId": 4516517,
+   "menuItemId": 4571656,
    "cat": "Broodjes",
    "sub": "Belegde broodjes",
    "name": "Broodje Ossenworst",
@@ -2578,7 +2578,7 @@
   },
   {
    "id": 600300,
-   "menuItemId": 4516519,
+   "menuItemId": 4571658,
    "cat": "Broodjes",
    "sub": "Belegde broodjes",
    "name": "Broodje Ossenworst speciaal",
@@ -2592,7 +2592,7 @@
   },
   {
    "id": 516298,
-   "menuItemId": 4516518,
+   "menuItemId": 4571657,
    "cat": "Broodjes",
    "sub": "Belegde broodjes",
    "name": "Broodje Rosbief",
@@ -2606,7 +2606,7 @@
   },
   {
    "id": 711714,
-   "menuItemId": 4516538,
+   "menuItemId": 4571669,
    "cat": "Broodjes",
    "sub": "Belegde broodjes",
    "name": "Broodje Rosbief Speciaal",
@@ -2620,7 +2620,7 @@
   },
   {
    "id": 600301,
-   "menuItemId": 4516539,
+   "menuItemId": 4571670,
    "cat": "Broodjes",
    "sub": "Belegde broodjes",
    "name": "Broodje tonijn gezond",
@@ -2634,7 +2634,7 @@
   },
   {
    "id": 515349,
-   "menuItemId": 4516529,
+   "menuItemId": 4571660,
    "cat": "Broodjes",
    "sub": "Belegde broodjes",
    "name": "Broodje jonge kaas",
@@ -2648,7 +2648,7 @@
   },
   {
    "id": 515350,
-   "menuItemId": 4516530,
+   "menuItemId": 4571661,
    "cat": "Broodjes",
    "sub": "Belegde broodjes",
    "name": "Broodje oude kaas",
@@ -2662,7 +2662,7 @@
   },
   {
    "id": 515354,
-   "menuItemId": 4516528,
+   "menuItemId": 4571659,
    "cat": "Broodjes",
    "sub": "Belegde broodjes",
    "name": "Broodje ham",
@@ -2676,7 +2676,7 @@
   },
   {
    "id": 515356,
-   "menuItemId": 4516537,
+   "menuItemId": 4571668,
    "cat": "Broodjes",
    "sub": "Belegde broodjes",
    "name": "Broodje ham/kaas",
@@ -2689,8 +2689,22 @@
    "fotoGroot": null
   },
   {
+   "id": 516297,
+   "menuItemId": 4571655,
+   "cat": "Broodjes",
+   "sub": "Belegde broodjes",
+   "name": "Broodje Kipfilet",
+   "desc": "",
+   "price": 3.45,
+   "statiegeld": 0,
+   "vragenSetID": 107490,
+   "extraSets": [],
+   "foto": null,
+   "fotoGroot": null
+  },
+  {
    "id": 515355,
-   "menuItemId": 4516531,
+   "menuItemId": 4571662,
    "cat": "Broodjes",
    "sub": "Belegde broodjes",
    "name": "Broodje fricandeau",
@@ -2704,7 +2718,7 @@
   },
   {
    "id": 515352,
-   "menuItemId": 4516532,
+   "menuItemId": 4571663,
    "cat": "Broodjes",
    "sub": "Belegde broodjes",
    "name": "Broodje gekookte ei",
@@ -2718,7 +2732,7 @@
   },
   {
    "id": 515716,
-   "menuItemId": 4516533,
+   "menuItemId": 4571664,
    "cat": "Broodjes",
    "sub": "Belegde broodjes",
    "name": "Broodje eiersalade",
@@ -2732,7 +2746,7 @@
   },
   {
    "id": 529341,
-   "menuItemId": 4516534,
+   "menuItemId": 4571665,
    "cat": "Broodjes",
    "sub": "Belegde broodjes",
    "name": "Broodje eiersalade bacon",
@@ -2746,7 +2760,7 @@
   },
   {
    "id": 516294,
-   "menuItemId": 4516535,
+   "menuItemId": 4571666,
    "cat": "Broodjes",
    "sub": "Belegde broodjes",
    "name": "Broodje roomkaas",
@@ -2760,7 +2774,7 @@
   },
   {
    "id": 516296,
-   "menuItemId": 4516536,
+   "menuItemId": 4571667,
    "cat": "Broodjes",
    "sub": "Belegde broodjes",
    "name": "Broodje Kipkerrie salade",
@@ -2768,20 +2782,6 @@
    "price": 3.35,
    "statiegeld": 0,
    "vragenSetID": 107490,
-   "extraSets": [],
-   "foto": null,
-   "fotoGroot": null
-  },
-  {
-   "id": 540009,
-   "menuItemId": 4265725,
-   "cat": "Broodjes",
-   "sub": "Belegde broodjes",
-   "name": "Broodje Hummus",
-   "desc": "met sla, tomaat, komkommer",
-   "price": 3.35,
-   "statiegeld": 0,
-   "vragenSetID": 118133,
    "extraSets": [],
    "foto": null,
    "fotoGroot": null
@@ -2908,7 +2908,9 @@
    "price": 3.35,
    "statiegeld": 0,
    "vragenSetID": 139902,
-   "extraSets": [],
+   "extraSets": [
+    79650
+   ],
    "foto": null,
    "fotoGroot": null
   },
@@ -6234,7 +6236,7 @@
     {
      "id": 600296,
      "naam": "Met rosbief",
-     "prijs": 0.25
+     "prijs": 0.5
     }
    ]
   },
