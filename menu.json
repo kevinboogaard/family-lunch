@@ -1,6 +1,6 @@
 {
- "opgehaald": "2026-12-04T06:25:20.206Z",
- "geldigVanaf": "2026-11-28T12:15:02.6993642",
+ "opgehaald": "2026-12-10T21:28:10.263Z",
+ "geldigVanaf": "2026-12-04T17:19:25.3832821",
  "bron": "e-food.nl",
  "producten": [
   {
@@ -558,7 +558,7 @@
    "menuItemId": 2094615,
    "cat": "Frites",
    "sub": "Jumbo",
-   "name": "Frites Jumbo Zonder",
+   "name": "Frites Jumbo",
    "desc": "",
    "price": 3.95,
    "statiegeld": 0,
