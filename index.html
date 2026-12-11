@@ -138,6 +138,10 @@
         .verborgen { display: none !important; }
         .topbar .acties { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 
+        /* Knop om Frits de Friet aan of uit te zetten (frits.js) */
+        #fritsKnop.frits-knop-uit { opacity: 0.55; }
+        #fritsKnop.frits-knop-uit::after { content: ' uit'; font-size: 12px; color: var(--muted); }
+
         /* Keuze tussen de spelletjes */
         .spel-keuze { position: relative; }
         .spel-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; width: 250px; padding: 6px; border-radius: 18px;
@@ -1198,6 +1202,7 @@
                     <a role="menuitem" href="snackstapelaar.html"><span class="icoon">🍢</span><strong>Snackstapelaar</strong><small>Snacks stapelen tot de rij vol is</small></a>
                 </div>
             </div>
+            <button class="glas-knop" id="fritsKnop" onclick="window.Frits && Frits.wissel()" aria-pressed="true" aria-label="Frits de Friet aan of uit" title="Frits uitzetten">🍟 <span class="knop-tekst-lang">Frits</span></button>
         </div>
     </div>
 

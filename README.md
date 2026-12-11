@@ -84,8 +84,8 @@ Linksonder in de app staat **Frits de Friet** 🍟 (`frits.js`), een pratend fri
   afrekenen, **Ik heb betaald**, de spelletjes, de stats en **Weet niet**. Ook op wat je zoekt en je naam.
 - Doe je 45 seconden niks, dan zegt hij uit zichzelf iets, passend bij het moment (je mandje is nog niet
   verstuurd, de deadline komt eraan, het is weekend…). Daarna af en toe, niet vaker dan eens per minuut of twee.
-- Hij praat hooguit eens in de paar seconden. Met **🤫 Stil, Frits** valt hij in slaap; tik op hem om hem
-  weer wakker te maken. Dat onthoudt de app op dat apparaat.
+- Hij praat hooguit eens in de paar seconden. Met de knop **🍟 Frits** bovenin (naast **🎮 Spelletje**) zet je
+  hem aan of uit; **🤫 Stil, Frits** in zijn ballonnetje zet hem ook uit. Dat onthoudt de app op dat apparaat.
 - Op de telefoon staat hij boven de mandjeknop; is er een venster of het mandje open, dan linksboven.
 - Zijn teksten staan bovenin `frits.js`: pas ze gerust aan of voeg er een paar toe.
 

@@ -1,7 +1,7 @@
 /**
  * Frits de Friet: een pratend frietje linksonder in de app.
  * Hij reageert op wat je aanklikt, maakt af en toe een opmerking als je een tijdje niks doet,
- * en valt in slaap met "Stil, Frits" (dat onthoudt hij op dit apparaat).
+ * en gaat weg met "Stil, Frits" of de knop 🍟 bovenin, die hem ook weer aanzet (dat onthoudt hij op dit apparaat).
  *
  * Hij leest alleen wat de app al weet (het mandje, of bestellen dicht is) en verandert niets aan de app.
  */
@@ -105,7 +105,7 @@
         groetMiddag: ['Goedemiddag! Lekker geluncht? Of ben je nog aan het kiezen?'],
         groetAvond: ['Goedenavond! Nog even aan de friet denken voor het slapengaan?', 'Avondje bestellen? Morgen is het misschien vrijdag. Of niet.'],
         groetNacht: ['Wat doe jij hier midden in de nacht?! Ga slapen. 🌙', 'Nachtbraker! Ik zeg het tegen niemand.'],
-        slapen: ['Oké, ik hou mijn frietgat. Tik op me als je me mist. 😴', 'Welterusten! Maak me wakker als er friet is.'],
+        slapen: ['Oké, ik ga even weg. Met de 🍟-knop bovenin haal je me terug. 👋', 'Welterusten! Mis je me? De 🍟-knop bovenin maakt me wakker. 😴'],
         wakker: ['Ik ben er weer! Heb je me gemist? 🍟', 'Goeiemorgen! Was ik lang weg?', 'Huh, wat? Is het al vrijdag?']
     };
 
@@ -182,6 +182,7 @@
         .frits.slaapt .frits-ogen-dicht, .frits.slaapt .frits-zzz { display: inline; }
         .frits.slaapt .frits-lijf { animation: fritsAdem 3s ease-in-out infinite; }
         .frits.slaapt .frits-pop { width: 44px; height: 66px; opacity: 0.85; }
+        .frits.uit { display: none; }
         .frits-zzz { font: 700 14px 'Fredoka', sans-serif; fill: #c3b8de; animation: fritsZzz 2.5s ease-in-out infinite; }
         @keyframes fritsWiebel { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
         @keyframes fritsPraat { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(-4deg); } }
@@ -255,7 +256,7 @@
         document.head.appendChild(stijl);
 
         el = document.createElement('div');
-        el.className = 'frits' + (stil ? ' slaapt' : '');
+        el.className = 'frits' + (stil ? ' uit' : '');
         el.id = 'frits';
         el.innerHTML = `
             <button class="frits-pop" type="button" aria-label="Frits de Friet">${SVG}</button>
@@ -270,7 +271,7 @@
 
         el.querySelector('.frits-pop').addEventListener('click', klikOpFrits);
         ballon.querySelector('.frits-sluit').addEventListener('click', verberg);
-        ballon.querySelector('.frits-stil').addEventListener('click', gaSlapen);
+        ballon.querySelector('.frits-stil').addEventListener('click', zetUit);
     }
 
     function zeg(tekst, { voorrang = false, duur = BALLON_MS } = {}) {
@@ -292,20 +293,39 @@
         ballon.hidden = true;
         el.classList.remove('praat');
     }
-    function gaSlapen() {
+    // Aan en uit: "Stil, Frits" en de knop 🍟 bovenin (id fritsKnop in index.html)
+    function zetUit() {
+        if (stil) return;
         zeg(pak(ZINNEN.slapen), { voorrang: true, duur: 2500 });
-        setTimeout(() => { verberg(); stil = true; el.classList.add('slaapt'); schrijf(STIL_SLEUTEL, '1'); }, 2600);
+        stil = true;
+        schrijf(STIL_SLEUTEL, '1');
+        werkKnopBij();
+        // Eerst even de oogjes dicht, dan weg
+        el.classList.add('slaapt');
+        setTimeout(() => { if (stil) { verberg(); el.classList.add('uit'); } el.classList.remove('slaapt'); }, 2600);
     }
+    function zetAan() {
+        if (!stil) return;
+        stil = false;
+        schrijf(STIL_SLEUTEL, null);
+        el.classList.remove('uit', 'slaapt');
+        werkKnopBij();
+        laatsteActie = Date.now();
+        volgendeIdle = laatsteActie + IDLE_EERST_MS;
+        zeg(pak(ZINNEN.wakker), { voorrang: true });
+    }
+    function werkKnopBij() {
+        const knop = document.getElementById('fritsKnop');
+        if (!knop) return;
+        knop.setAttribute('aria-pressed', String(!stil));
+        knop.classList.toggle('frits-knop-uit', stil);
+        knop.title = stil ? 'Frits aanzetten' : 'Frits uitzetten';
+    }
+    window.Frits = { wissel: () => (stil ? zetAan() : zetUit()), aan: () => !stil };
+
     function klikOpFrits() {
-        if (stil) {
-            stil = false;
-            el.classList.remove('slaapt');
-            schrijf(STIL_SLEUTEL, null);
-            zeg(pak(ZINNEN.wakker), { voorrang: true });
-            return;
-        }
         klikjesOpFrits++;
-        zeg(klikjesOpFrits === 7 ? 'Zeven keer! Ga je zo door, dan ga ik slapen. (Of klik op "Stil, Frits".)' : pak(ZINNEN.zelf), { voorrang: true });
+        zeg(klikjesOpFrits === 7 ? 'Zeven keer! Wil je even rust? Klik op "Stil, Frits" of de 🍟-knop bovenin.' : pak(ZINNEN.zelf), { voorrang: true });
     }
 
     // ---------- Reageren op klikken ----------
@@ -436,6 +456,7 @@
         document.addEventListener('scroll', bijScrollen, { passive: true });
         setInterval(controleerIdle, 5000);
         setInterval(controleerPlek, 400);
+        werkKnopBij();
         controleerPlek();
         // Eén keer per dag een begroeting
         if (!stil && lees(GROET_SLEUTEL) !== vandaag()) {
