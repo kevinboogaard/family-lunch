@@ -89,6 +89,17 @@ Linksonder in de app staat **Frits de Friet** 🍟 (`frits.js`), een pratend fri
 - Op de telefoon staat hij boven de mandjeknop; is er een venster of het mandje open, dan linksboven.
 - Zijn teksten staan bovenin `frits.js`: pas ze gerust aan of voeg er een paar toe.
 
+## Sneeuw ❄️
+
+Met de knop **❄️ Sneeuw** bovenin (naast **🍟 Frits**) laat je het sneeuwen op de site (`sneeuw.js`).
+
+- De vlokken blijven onderaan het scherm liggen. In een paar minuten groeit daar een sneeuwlaag die
+  na verversen nog steeds ligt. Na 6 uur zonder bezoek is hij gesmolten.
+- Beweeg je de muis snel heen en weer, dan waaien de vlokken mee.
+- Zet je hem uit, dan smelt de laag weg. De app onthoudt je keuze op dat apparaat.
+- Heb je nog niets gekozen, dan sneeuwt het vanzelf in december en januari. Dat gebeurt niet als je
+  apparaat is ingesteld op minder beweging.
+
 ## Snackstapelaar
 
 Een tweede spelletje (`snackstapelaar.html`, te kiezen onder **🎮 Spelletje** in de app):
