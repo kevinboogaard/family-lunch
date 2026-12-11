@@ -17,77 +17,106 @@
     const DEADLINE = { uur: 10, minuut: 30 };
 
     // ---------- Wat Frits zegt ----------
+    // Per snack: de eerste die past, wint (dus specifiek bovenaan)
     const PRODUCTEN = [
-        [/frikandel/i, ['Een frikandel! Niemand weet precies wat erin zit, en dat is juist de charme.', 'Frikandel? Speciaal, hoop ik. Met extra uitjes.', 'Frikandel gekozen. Je bent een man of vrouw van principes.', 'Ah, de frikandel. De koning van de vrijdag.']],
-        [/kroket/i, ['Kroket! Pas op: binnenin is hij heter dan de zon.', 'Een kroket op vrijdag. Klassieker dan dit wordt het niet.', 'Kroket gespot. Mosterd erbij is geen optie, het is een plicht.']],
-        [/bitterbal/i, ['Bitterballen! Kleine kroketjes met grote ambities.', 'Bitterbal: rond, goudbruin, perfect. Net als ik, maar dan rond.']],
-        [/kaas ?souffl/i, ['Kaassoufflé! Die kaas komt eruit, wees er klaar voor.', 'Kaassoufflé: de vegetariër onder de snacks. Een beetje.']],
+        [/frikandel speciaal|speciaal/i, ['Frikandel speciaal: mayo, curry, uitjes. Een kunstwerk.', 'Speciaal! Jij laat niks aan het toeval over.', 'Met uitjes? Dan wel even een kauwgompje erna, hè.']],
+        [/frikandel/i, ['Een frikandel! Niemand weet precies wat erin zit, en dat is juist de charme.', 'Frikandel? Speciaal, hoop ik. Met extra uitjes.', 'Frikandel gekozen. Je bent een man of vrouw van principes.', 'Ah, de frikandel. De koning van de vrijdag.', 'Frikandel: lang, bruin en betrouwbaar. Zoals een goede collega.', 'Wist je dat een frikandel stiekem een heel lange gehaktbal wil zijn?']],
+        [/kroket/i, ['Kroket! Pas op: binnenin is hij heter dan de zon.', 'Een kroket op vrijdag. Klassieker dan dit wordt het niet.', 'Kroket gespot. Mosterd erbij is geen optie, het is een plicht.', 'Kroket! Eerst even laten afkoelen. Echt. Ik meen het.', 'Kroket op brood of los? Allebei goed. Ik oordeel niet.']],
+        [/bitterbal/i, ['Bitterballen! Kleine kroketjes met grote ambities.', 'Bitterbal: rond, goudbruin, perfect. Net als ik, maar dan rond.', 'Bitterballen om 12 uur? Het is net borrel, maar dan op het werk.']],
+        [/kaas ?souffl/i, ['Kaassoufflé! Die kaas komt eruit, wees er klaar voor.', 'Kaassoufflé: de vegetariër onder de snacks. Een beetje.', 'Kaassoufflé. Een snack met een geheim: gesmolten kaas.']],
         [/bami|nasi/i, ['Een bamischijf? Durf. Respect.', 'Nasi of bami in een jasje. Wereldkeuken uit de frituur.']],
-        [/frites|friet|patat/i, ['Ah, familie van me! Wees lief voor ze.', 'Friet bestellen terwijl ik toekijk… ongemakkelijk, maar ik snap het.', 'Goede keuze. Ik ken ze persoonlijk, het zijn toppers.', 'Friet! Mijn neven en nichten zijn er dol op om opgegeten te worden. Echt waar.']],
-        [/mayo/i, ['Mayo: het enige juiste antwoord.', 'Met mayo. Zoals het hoort.']],
-        [/curry|ketchup/i, ['Curry of ketchup? Ik vertel het niet aan de mayo.']],
-        [/burger/i, ['Een burger! Ga je lekker internationaal vandaag?', 'Burger gekozen. Vergeet de servetjes niet.']],
-        [/salade|rauwkost/i, ['Een salade? In een cafetaria? Respect. Of zorgen, ik weet het nog niet.', 'Salade! Ik zeg niks. Ik ben maar een friet.']],
-        [/cola|fanta|sprite|water|ice ?tea|drank|bier|blik|fles/i, ['Goed zo, drinken is belangrijk. Vooral cola.', 'Iets te drinken erbij, slim. Frituur maakt dorstig.']],
-        [/ijs|shake|sundae|mcflur/i, ['IJs toe! Jij weet hoe je moet leven.', 'Een milkshake. Dessert is ook een maaltijd.']],
+        [/kapsalon/i, ['Kapsalon! Friet, vlees, kaas, sla. Een complete maaltijd in een bakje. Jij gaat ervoor.', 'Een kapsalon? Middagdutje gegarandeerd.']],
+        [/shoarma|döner|doner|gyros|kebab/i, ['Shoarma! Knoflooksaus erbij? Dan even afstand houden in de vergadering.', 'Shoarma op vrijdag. Prima plan.']],
+        [/loempia|smulrol|mexicano|pikanto|berehap|bereklauw|vlammetjes/i, ['Ooh, die is voor de echte snackkenners.', 'Gedurfd! Die bestellen niet veel mensen.', 'Pittig? Zet alvast een glas water klaar.']],
+        [/gehaktbal|bal gehakt/i, ['Een gehaktbal! Zoals oma hem maakte. Bijna.']],
+        [/hotdog|hot dog|worst/i, ['Een worstje! Simpel maar doeltreffend.']],
+        [/frites|friet|patat/i, ['Ah, familie van me! Wees lief voor ze.', 'Friet bestellen terwijl ik toekijk… ongemakkelijk, maar ik snap het.', 'Goede keuze. Ik ken ze persoonlijk, het zijn toppers.', 'Friet! Mijn neven en nichten worden graag opgegeten. Echt waar.', 'Friet. Patat. Frites. Hoe noem jij het? Ik zeg gewoon: familie.', 'Groot of klein? Groot. Het antwoord is altijd groot.']],
+        [/joppie/i, ['Joppiesaus! Niemand weet wat erin zit, iedereen vindt het lekker.']],
+        [/sat[eé]|pinda/i, ['Satésaus! Over de friet? Patatje pinda. Zeer goed.']],
+        [/mayo/i, ['Mayo: het enige juiste antwoord.', 'Met mayo. Zoals het hoort.', 'Mayo! Ik zou het zelf ook nemen, als ik niet zelf de friet was.']],
+        [/curry|ketchup/i, ['Curry of ketchup? Ik vertel het niet aan de mayo.', 'Ketchup op friet. De Belgen kijken even weg.']],
+        [/knoflook|samurai|andalouse|cocktail|sambal/i, ['Ooh, een speciaal sausje. Fijnproever!']],
+        [/burger/i, ['Een burger! Ga je lekker internationaal vandaag?', 'Burger gekozen. Vergeet de servetjes niet.', 'Burger! Met twee handen eten, zo hoort het.']],
+        [/salade|rauwkost/i, ['Een salade? In een cafetaria? Respect. Of zorgen, ik weet het nog niet.', 'Salade! Ik zeg niks. Ik ben maar een friet.', 'Een salade. Wil je er stiekem friet bij? Ik zeg het tegen niemand.']],
+        [/vis|kibbeling|lekkerbek|zalm|tonijn|gamba/i, ['Vis! Gezond, en toch gefrituurd. Het beste van twee werelden.', 'Kibbeling of lekkerbek? Ik ruik de zee al.']],
+        [/koffie|thee|cappuccino/i, ['Koffie! Voor na de friet, tegen de middagdip.']],
+        [/cola|fanta|sprite|water|ice ?tea|drank|bier|blik|fles|chocomel|fristi|sap/i, ['Goed zo, drinken is belangrijk. Vooral cola.', 'Iets te drinken erbij, slim. Frituur maakt dorstig.', 'Een drankje! Proost. 🥤']],
+        [/ijs|shake|sundae|mcflur|softijs/i, ['IJs toe! Jij weet hoe je moet leven.', 'Een milkshake. Dessert is ook een maaltijd.', 'IJs in december? Stoer.']],
         [/broodje/i, ['Een broodje. Netjes. Bijna gezond.', 'Broodje gekozen! Lekker, en je hebt een excuus om "lunch" te zeggen.']],
-        [/kip|chicken|nugget|wings/i, ['Kip! Tok tok. Sorry, dat moest even.', 'Kipnuggets: de snack die nooit teleurstelt.']],
-        [/family deal|gezinszak|menu/i, ['Een flinke bestelling! Ga je delen of doe je alsof?', 'Een menu, lekker overzichtelijk. Alles in één keer.']],
-        [/vega|groente/i, ['Vega! De groenten zijn je dankbaar.']]
+        [/kip|chicken|nugget|wings|tender/i, ['Kip! Tok tok. Sorry, dat moest even.', 'Kipnuggets: de snack die nooit teleurstelt.', 'Kip uit de frituur. Krokant van buiten, zacht van binnen. Net als ik.']],
+        [/family deal|gezinszak|bittergarnituur/i, ['Een flinke bestelling! Ga je delen of doe je alsof?', 'Dat is genoeg voor de hele afdeling. Ga je delen? Ga je delen?!']],
+        [/menu|schotel/i, ['Een menu, lekker overzichtelijk. Alles in één keer.', 'Een schotel! Met een vork eten op vrijdag, chic hoor.']],
+        [/vega|groente/i, ['Vega! De groenten zijn je dankbaar.', 'Vegetarisch. Mooi! Ik ben trouwens ook vega. Ik ben een aardappel.']]
     ];
-    const PRODUCT_ALGEMEEN = ['Goede keuze!', 'Hmm, die ken ik nog niet zo goed. Klinkt lekker.', 'Ik zeg niks. Ik ben een friet, ik oordeel niet.', 'Interessant… heel interessant.', 'Mooi! Die zie ik niet vaak voorbijkomen.'];
+    const PRODUCT_ALGEMEEN = ['Goede keuze!', 'Hmm, die ken ik nog niet zo goed. Klinkt lekker.', 'Ik zeg niks. Ik ben een friet, ik oordeel niet.', 'Interessant… heel interessant.', 'Mooi! Die zie ik niet vaak voorbijkomen.', 'Oeh, avontuurlijk.', 'Die heb ik nog nooit van dichtbij gezien. Wauw.', 'Lekker! Denk ik. Ik heb geen tong.'];
 
     const ZINNEN = {
         categorie: {
-            frites: ['Frites! Daar woont mijn familie.', 'Welkom in mijn buurt.'],
-            snacks: ['Snacks! Het hart van de vrijdag.', 'De snackafdeling. Hier gebeurt het.'],
-            burgers: ['Burgers. Fancy.'],
-            salades: ['Salades?! Weet de rest van het team hiervan?'],
-            dranken: ['Iets om het weg te spoelen. Verstandig.'],
-            sauzen: ['Sauzen! Mijn beste vrienden.', 'Mayo, curry, joppie… zoveel keuze, zo weinig tijd.'],
-            ijs: ['Toetje! Jij denkt vooruit.'],
-            broodjes: ['Broodjes. Voor als je doet alsof je gezond eet.'],
-            menu: ["Menu's: voor als je niet wilt kiezen. Ik snap je."],
-            actie: ['Acties! Wie houdt er niet van korting?'],
-            anders: ['Even rondkijken? Neem je tijd.', 'Ooh, die categorie.']
+            frites: ['Frites! Daar woont mijn familie.', 'Welkom in mijn buurt.', 'Ah, de friet-afdeling. Zeg mijn familie gedag!'],
+            snacks: ['Snacks! Het hart van de vrijdag.', 'De snackafdeling. Hier gebeurt het.', 'Snacks! Hier liggen alle legendes.'],
+            burgers: ['Burgers. Fancy.', 'Burgers! Even Amerikaans doen.'],
+            salades: ['Salades?! Weet de rest van het team hiervan?', 'De salade-hoek. Het is hier altijd zo rustig.'],
+            dranken: ['Iets om het weg te spoelen. Verstandig.', 'Dranken! Vergeet niet: frituur maakt dorstig.'],
+            sauzen: ['Sauzen! Mijn beste vrienden.', 'Mayo, curry, joppie… zoveel keuze, zo weinig tijd.', 'Sauzen. Hier word ik altijd een beetje emotioneel.'],
+            ijs: ['Toetje! Jij denkt vooruit.', 'IJs en shakes. Jij plant je middag goed.'],
+            broodjes: ['Broodjes. Voor als je doet alsof je gezond eet.', 'Broodjes! Er zit brood omheen, dus het is lunch.'],
+            menu: ["Menu's: voor als je niet wilt kiezen. Ik snap je.", "Menu's! Alles in één keer, lekker efficiënt."],
+            actie: ['Acties! Wie houdt er niet van korting?', 'Aanbiedingen! Kijk, dat is slim bestellen.'],
+            anders: ['Even rondkijken? Neem je tijd.', 'Ooh, die categorie.', 'Daar kom ik zelden. Wat ligt er allemaal?']
         },
-        mandjeLeeg: ['Je mandje is zo leeg als mijn agenda.', 'Leeg mandje… zal ik iets voorstellen? Friet. Ik stel friet voor.', 'Nog niks gekozen? Spannend.'],
-        mandjeVol: n => n > 10
-            ? [`${n} dingen?! Ga je de hele afdeling voeden?`, `${n} stuks. Respect. Of zorgen.`]
-            : [`${n} ${n === 1 ? 'ding' : 'dingen'} in je mandje. Prima!`, 'Even checken of alles klopt? Slim.', 'Ziet er goed uit! Vergeet je naam niet.'],
-        weghalen: ['Toch maar niet? Verstandig. Of laf.', 'Weg ermee! Geen spijt hebben, hè.', 'Hmm, ik zag dat. Ik zeg niks.'],
-        meer: ['Nog eentje erbij? Ik hou van jouw stijl.', 'Meer! Altijd meer!'],
-        bestellen: ['Spannend! Ik duim met mijn frietvingers.', 'Daar gaat ie! Op naar de frituur.', 'Bestelling de deur uit. Mooi werk.'],
-        spelletjes: ['Spelletjes? Moet jij niet werken? 👀', 'Ik zag dat. Ik zeg het tegen niemand… misschien.', 'Even pauze? Ik dek je.', 'Ah, tijd voor wat serieuze ontspanning.'],
-        frietSpel: ['Ren, frietje, ren! Dat ben ik ongeveer, maar dan zonder meeuwen.', 'Pas op voor de meeuwen. Ik spreek uit ervaring.'],
-        snackSpel: ['Snackstapelaar! Stapelen zit mij in het bloed. Of in het vet.', 'Pas op voor aangebrande rijen. Daar heb ik nachtmerries van.'],
-        stats: ['Stats voor nerds… ik voel me ineens heel gezien.', 'Cijfers! Wie heeft de meeste frikandellen op? Ik weet het al.'],
-        afrekenen: ['Betalen: het minst leuke deel van eten.', 'Netjes afrekenen, zo hoort het.'],
-        betaald: ['Eerlijk zeggen hè, ik kijk mee!', 'Top! Dan krijg je straks een vinkje.'],
-        mijn: ['Even checken wat je ook alweer besteld had? Gebeurt de besten.'],
-        vorige: ['Gewoontedier! Ik ook, ik ben altijd een friet.', 'Hetzelfde als vorige keer? Waarom ook niet, het was toen ook lekker.'],
-        weetNiet: ['Twijfel? Ik help je. Spoiler: het antwoord is friet.', 'Laat het lot maar beslissen. Of mij.'],
-        naam: n => [`Aangenaam, ${n}! Ik ben Frits.`, `${n}… mooie naam. Bijna zo mooi als Frits.`],
+        mandjeLeeg: ['Je mandje is zo leeg als mijn agenda.', 'Leeg mandje… zal ik iets voorstellen? Friet. Ik stel friet voor.', 'Nog niks gekozen? Spannend.', 'Een leeg mandje. Er klinkt zelfs een echo.'],
+        mandjeVol: (n, bedrag) => bedrag >= 25
+            ? [`€ ${bedrag.toFixed(2).replace('.', ',')}?! Dat is een feestmaal. Trakteer je?`, 'Dat wordt een flinke Tikkie. Ik zeg niks.']
+            : n > 10
+                ? [`${n} dingen?! Ga je de hele afdeling voeden?`, `${n} stuks. Respect. Of zorgen.`]
+                : [`${n} ${n === 1 ? 'ding' : 'dingen'} in je mandje. Prima!`, 'Even checken of alles klopt? Slim.', 'Ziet er goed uit! Vergeet je naam niet.', 'Mooi bonnetje! Ik zou het zo bestellen.'],
+        weghalen: ['Toch maar niet? Verstandig. Of laf.', 'Weg ermee! Geen spijt hebben, hè.', 'Hmm, ik zag dat. Ik zeg niks.', 'Bye bye! Het was kort maar fijn.'],
+        meer: ['Nog eentje erbij? Ik hou van jouw stijl.', 'Meer! Altijd meer!', 'Dubbel! Een goede snack moet je niet alleen laten.'],
+        opties: ['Keuzes, keuzes… Neem gewoon alles. Grapje. Of niet.', 'Zonder zout? Met extra saus? Jij bent de baas.', 'Even goed kiezen. Ik wacht wel.'],
+        toegevoegd: ['In je mandje! 🛒', 'Toegevoegd! Goed bezig.', 'Hup, erin. Volgende!'],
+        sluiten: ['Toch niet? Geen probleem.', 'Venster dicht. Ik vond het wel gezellig.', 'Klik, weg. Zo snel kan het gaan.'],
+        kopieren: ['Gekopieerd! Plakken, betalen, klaar.', 'Netjes gekopieerd. Nu nog betalen, hè. 😉'],
+        nietBetaald: ['Toch nog niet betaald? Eerlijk, dat waardeer ik.', 'Oké, terug naar open. Ik hou je in de gaten. 👀'],
+        annuleren: ['Annuleren?! Wat is er gebeurd? Was het iets wat ik zei?', 'Zonde! Maar oké, jij weet het beste.'],
+        aanpassen: ['Aanpassen! Toch nog iets lekkerders gevonden?', 'Even bijsturen. Slim.'],
+        bestellen: ['Spannend! Ik duim met mijn frietvingers.', 'Daar gaat ie! Op naar de frituur.', 'Bestelling de deur uit. Mooi werk.', 'Verstuurd! Nu alleen nog wachten. Het moeilijkste deel.'],
+        spelletjes: ['Spelletjes? Moet jij niet werken? 👀', 'Ik zag dat. Ik zeg het tegen niemand… misschien.', 'Even pauze? Ik dek je.', 'Ah, tijd voor wat serieuze ontspanning.', 'Spelletje? Als je baas langsloopt, klik je gewoon op mij.', 'Ik speel ook graag. Maar ik heb geen duimen.'],
+        frietSpel: ['Ren, frietje, ren! Dat ben ik ongeveer, maar dan zonder meeuwen.', 'Pas op voor de meeuwen. Ik spreek uit ervaring.', 'Dat frietje in het spel is mijn neef. Zorg goed voor hem!'],
+        snackSpel: ['Snackstapelaar! Stapelen zit mij in het bloed. Of in het vet.', 'Pas op voor aangebrande rijen. Daar heb ik nachtmerries van.', 'Succes! Mikken op de top 10, hè.'],
+        stats: ['Stats voor nerds… ik voel me ineens heel gezien.', 'Cijfers! Wie heeft de meeste frikandellen op? Ik weet het al.', 'Grafieken! Ik sta er vast in. Als friet.'],
+        afrekenen: ['Betalen: het minst leuke deel van eten.', 'Netjes afrekenen, zo hoort het.', 'Afrekenen! Hoe sneller betaald, hoe blijer de beheerder.'],
+        betaald: ['Eerlijk zeggen hè, ik kijk mee!', 'Top! Dan krijg je straks een vinkje.', 'Betaald! Jij bent een held. Een held met friet.'],
+        mijn: ['Even checken wat je ook alweer besteld had? Gebeurt de besten.', 'Je bestelling bekijken. Het watertanden mag beginnen.'],
+        vorige: ['Gewoontedier! Ik ook, ik ben altijd een friet.', 'Hetzelfde als vorige keer? Waarom ook niet, het was toen ook lekker.', 'Never change a winning snack.'],
+        weetNiet: ['Twijfel? Ik help je. Spoiler: het antwoord is friet.', 'Laat het lot maar beslissen. Of mij.', 'Keuzestress? Begrijpelijk, het is ook allemaal zo lekker.'],
+        rad: ['Draaien maar! Ik hoop op friet.', 'Het rad beslist. Geen weg terug!'],
+        countdown: ['Ja, de klok tikt. Tik, tik, tik. ⏰', 'Nerveus naar de klok kijken helpt niet. Bestellen wel!', 'Ik heb die klok niet gemaakt, hoor. Ik ben maar de boodschapper.'],
+        naam: n => [`Aangenaam, ${n}! Ik ben Frits.`, `${n}… mooie naam. Bijna zo mooi als Frits.`, `Hoi ${n}! Ik onthoud je. Nou ja, tot je de pagina ververst.`],
+        email: ['Een mailtje bij je betaling. Handig!'],
         zoekLeeg: ['Zoek je iets? Ik ben hier, hoor.'],
-        deadlineWeg: ['Wegklikken lost het probleem niet op, hè. ⏰'],
-        zelf: ['Au!', 'Niet porren, ik ben net uit het vet.', 'Hihi, dat kietelt.', 'Ik ben Frits. Frits de Friet. Aangenaam!', 'Wist je dat friet uit België komt? Zeg niet tegen de Belgen dat ik dat zei.', 'Ik ben 100% aardappel. En een beetje vet. Oké, best veel vet.', 'Als je me nog één keer aantikt, word ik een kroket.', 'Ik heb geen armen. Nou ja, wel. Ze zijn gewoon ook friet.'],
-        klik: ['Klik klik klik. Jij houdt van knoppen.', 'Ooh, wat doet deze?', 'Ik hou je in de gaten. Vriendelijk, hoor.', 'Druk, druk, druk.'],
-        idle: ['Ben je in slaap gevallen? Ik kan ook snurken: zzz…', 'Ik verveel me. Klik eens wat aan.', 'Weet je wat lekker is? Bestellen. Weet je wat nog lekkerder is? Eten.', 'Psst… de kroketten fluisteren je naam.', 'Ik sta hier al de hele dag. Mijn benen zijn letterlijk aardappel.', 'Als je niks doet, word ik koud. En koude friet is verdrietig.', 'Hallo? Is daar iemand?', 'Even een momentje stilte voor alle frietjes die ons zijn voorgegaan. 🙏', 'Ik oefen mijn dansje. Niet kijken.'],
-        terug: ['Oh, je bent er weer! Ik dacht al.', 'Welkom terug! Ik heb niks gedaan, echt niet.'],
+        scrollen: ['Je scrolt alsof je iets kwijt bent. Zoeken kan ook, hè. 🔍', 'Wauw, dat is veel scrollen. Weet je wat je zoekt?', 'Scrollen, scrollen… ik word er duizelig van.'],
+        deadlineWeg: ['Wegklikken lost het probleem niet op, hè. ⏰', 'Weg met die balk! De tijd loopt wel door, hoor.'],
+        zelf: ['Au!', 'Niet porren, ik ben net uit het vet.', 'Hihi, dat kietelt.', 'Ik ben Frits. Frits de Friet. Aangenaam!', 'Wist je dat friet uit België komt? Zeg niet tegen de Belgen dat ik dat zei.', 'Ik ben 100% aardappel. En een beetje vet. Oké, best veel vet.', 'Als je me nog één keer aantikt, word ik een kroket.', 'Ik heb geen armen. Nou ja, wel. Ze zijn gewoon ook friet.', 'Mijn lievelingsfilm? Fries Club. Hij is erg spannend.', 'Ik droom ervan om ooit een patatje oorlog te zijn.', 'Mijn grootste angst? Een meeuw. Mijn tweede grootste angst? Ketchup op mijn hoofd.', 'Ik ben dubbel gebakken. Daarom ben ik zo knapperig.', 'Ken je mijn broer Frans? Frans Friet. Hij woont in Parijs.'],
+        klik: ['Klik klik klik. Jij houdt van knoppen.', 'Ooh, wat doet deze?', 'Ik hou je in de gaten. Vriendelijk, hoor.', 'Druk, druk, druk.', 'Wat een klikwerk. Ben je hier vaker?'],
+        idle: ['Ben je in slaap gevallen? Ik kan ook snurken: zzz…', 'Ik verveel me. Klik eens wat aan.', 'Weet je wat lekker is? Bestellen. Weet je wat nog lekkerder is? Eten.', 'Psst… de kroketten fluisteren je naam.', 'Ik sta hier al de hele dag. Mijn benen zijn letterlijk aardappel.', 'Als je niks doet, word ik koud. En koude friet is verdrietig.', 'Hallo? Is daar iemand?', 'Even een momentje stilte voor alle frietjes die ons zijn voorgegaan. 🙏', 'Ik oefen mijn dansje. Niet kijken.', 'Weetje: Nederlanders eten zo\'n 30 kilo friet per persoon per jaar. Ik tel ze niet, het is te eng.', 'Raadsel: wat is geel, lang en wacht op jou? Juist. Ik.', 'Ik heb net een mop bedacht. Waarom ging de friet naar de dokter? Hij voelde zich een beetje bakkerig.', 'Ik tel de tegels. Er zijn er 288. Oh nee, dat zijn de producten.', 'Is het hier altijd zo stil? Ik ga zingen. 🎵 Frietjes, frietjes, overaaal…', 'Ik denk erover om een carrière als kroket te beginnen. Wat vind jij?', 'Zit je in een vergadering? Knik maar, dan weet ik genoeg.', 'Kijk eens naar die mooie countdown bovenaan. Die heb ik niet gemaakt, maar ik ben er trots op.', 'Als je mij nodig hebt: ik sta hier. Altijd. Ik kan niet weg.'],
+        terug: ['Oh, je bent er weer! Ik dacht al.', 'Welkom terug! Ik heb niks gedaan, echt niet.', 'Daar ben je weer! Ik heb je gemist. Een beetje.', 'Ha, terug van koffie? Of van een vergadering? Ik vraag niks.'],
         groet: ['Hoi! Ik ben Frits de Friet. Ik kijk een beetje mee. 🍟', 'Daar ben je! Zin in frietdag?', 'Goedendag! Frits hier, je persoonlijke snackadviseur.'],
-        slapen: ['Oké, ik hou mijn frietgat. Tik op me als je me mist. 😴'],
-        wakker: ['Ik ben er weer! Heb je me gemist? 🍟', 'Goeiemorgen! Was ik lang weg?']
+        groetOchtend: ['Goedemorgen! Al ontbeten? Nee? Dan kun je straks extra friet. ☀️', 'Morgen! Vroeg hoor. De frituur is nog aan het opwarmen.'],
+        groetMiddag: ['Goedemiddag! Lekker geluncht? Of ben je nog aan het kiezen?'],
+        groetAvond: ['Goedenavond! Nog even aan de friet denken voor het slapengaan?', 'Avondje bestellen? Morgen is het misschien vrijdag. Of niet.'],
+        groetNacht: ['Wat doe jij hier midden in de nacht?! Ga slapen. 🌙', 'Nachtbraker! Ik zeg het tegen niemand.'],
+        slapen: ['Oké, ik hou mijn frietgat. Tik op me als je me mist. 😴', 'Welterusten! Maak me wakker als er friet is.'],
+        wakker: ['Ik ben er weer! Heb je me gemist? 🍟', 'Goeiemorgen! Was ik lang weg?', 'Huh, wat? Is het al vrijdag?']
     };
 
     // Opmerkingen die passen bij het moment (bij niks doen)
     function zinVoorNu() {
         const nu = new Date();
-        const dag = nu.getDay();
+        const dag = nu.getDay(), uur = nu.getHours();
         const aantal = mandjeAantal();
         const deadline = new Date(nu); deadline.setHours(DEADLINE.uur, DEADLINE.minuut, 0, 0);
         const minutenTot = (deadline - nu) / 60000;
         const dicht = typeof bestellenGesloten !== 'undefined' && bestellenGesloten;
-        const opties = [];
         if (dag === 5 && minutenTot > 0 && minutenTot <= 30 && !dicht) {
             // Net als de countdown: hele minuten naar beneden
             const min = Math.max(1, Math.floor(minutenTot));
@@ -96,14 +125,30 @@
                 ? `Nog ${tijd} en je mandje is nog niet verstuurd! Op die knop drukken! 🚀`
                 : `Nog ${tijd} tot de deadline. Gaan we nog iets bestellen of hoe zit het?`;
         }
-        if (aantal && !dicht) opties.push('Je mandje staat nog te wachten… het voelt zich een beetje vergeten.', `${aantal} ${aantal === 1 ? 'ding' : 'dingen'} in je mandje en nog niet besteld. Twijfel je?`);
-        if (dag === 0 || dag === 6) opties.push('Het is weekend! Wat doe jij hier? 😄', 'Weekend en toch aan de friet denken. Dat noem ik toewijding.');
-        else if (dag === 5 && minutenTot <= 0) opties.push('Nog even en het is lunchtijd. Ik ruik het al.', 'Na de lunch even een dutje? Ik zeg niks.');
-        else if (dag !== 5) {
+        const opties = [];
+        if (aantal && !dicht) opties.push('Je mandje staat nog te wachten… het voelt zich een beetje vergeten.', `${aantal} ${aantal === 1 ? 'ding' : 'dingen'} in je mandje en nog niet besteld. Twijfel je?`, 'Je bonnetje is klaar. Nu alleen nog die grote knop. 🚀');
+        if (dag === 0 || dag === 6) opties.push('Het is weekend! Wat doe jij hier? 😄', 'Weekend en toch aan de friet denken. Dat noem ik toewijding.', 'In het weekend bestelt niemand. Maar kijken mag altijd.');
+        else if (dag === 5 && minutenTot <= 0 && uur < 12) opties.push('Nog even en het is lunchtijd. Ik ruik het al.', 'De bestelling is de deur uit. Nu alleen nog wachten. Tik, tak.', 'Om 12 uur eten! Zet alvast een tafel klaar.');
+        else if (dag === 5 && uur >= 12 && uur < 14) opties.push('Smakelijk eten! Of ben je al klaar? Dan even uitbuiken.', 'Hoe was de friet? Eerlijk zeggen, ik kan het hebben.');
+        else if (dag === 5 && uur >= 14) opties.push('Na de lunch even een dutje? Ik zeg niks.', 'Frietdag zit erop. Nog maar zeven nachtjes. 😢', 'Vrijdagmiddag! Bijna weekend. Hou vol.');
+        else if (dag === 5) opties.push('Het is vrijdag! Frietdag! Heb je al besteld?', 'Vrijdag! Mijn favoriete dag. Raad eens waarom.');
+        else {
             const dagen = (5 - dag + 7) % 7;
-            opties.push(`Nog ${dagen} ${dagen === 1 ? 'nachtje' : 'nachtjes'} slapen tot frietdag! 🎉`, 'Is het al vrijdag? Nee? Jammer.');
+            opties.push(`Nog ${dagen} ${dagen === 1 ? 'nachtje' : 'nachtjes'} slapen tot frietdag! 🎉`, 'Is het al vrijdag? Nee? Jammer.', 'Alvast een beetje vooruit kijken naar vrijdag? Slim.');
+            if (dag === 1) opties.push('Maandag… de langste dag van de week. Gelukkig komt er een vrijdag.');
+            if (dag === 4) opties.push('Donderdag! Morgen is het zover. Ik kan bijna niet slapen.', 'Vandaag is het menu bijgewerkt. Even kijken wat er nieuw is? ✨');
         }
+        if (uur < 9) opties.push('Zo vroeg al hier? Jij bent echt een liefhebber.');
+        if (uur >= 18 || uur < 6) opties.push('Het is al laat. Droom je straks van frikandellen?');
         return Math.random() < 0.55 && opties.length ? pak(opties) : pak(ZINNEN.idle);
+    }
+    function groetVoorNu() {
+        const uur = new Date().getHours();
+        if (uur < 6) return pak(ZINNEN.groetNacht);
+        if (Math.random() < 0.4) return pak(ZINNEN.groet);
+        if (uur < 12) return pak(ZINNEN.groetOchtend);
+        if (uur < 18) return pak(ZINNEN.groetMiddag);
+        return pak(ZINNEN.groetAvond);
     }
 
     // ---------- Hulpjes ----------
@@ -275,7 +320,9 @@
     }
     function mandjeZin() {
         const n = mandjeAantal();
-        return pak(n ? ZINNEN.mandjeVol(n) : ZINNEN.mandjeLeeg);
+        let bedrag = 0;
+        try { bedrag = cart.reduce((s, i) => s + (Number(i.price) || 0) * (Number(i.qty) || 0), 0); } catch (e) { /* geen mandje */ }
+        return pak(n ? ZINNEN.mandjeVol(n, bedrag) : ZINNEN.mandjeLeeg);
     }
 
     // [selector, wat Frits zegt (null = niks), voorrang]
@@ -297,6 +344,15 @@
         ['#vorigeKnop', () => pak(ZINNEN.vorige), true],
         ['#weetNietKnop', () => pak(ZINNEN.weetNiet), true],
         ['[onclick^="sluitDeadlineBalk"]', () => pak(ZINNEN.deadlineWeg), true],
+        ['#modalConfirm, [onclick^="kiesVoegToe"]', () => pak(ZINNEN.toegevoegd)],
+        ['[onclick^="kopieerBetaal"]', () => pak(ZINNEN.kopieren), true],
+        ['#betaalStatus .knop-tekst', () => pak(ZINNEN.nietBetaald), true],
+        ['.mijn-acties .gevaar', () => pak(ZINNEN.annuleren), true],
+        ['.mijn-acties .knop-klein', () => pak(ZINNEN.aanpassen), true],
+        ['[onclick^="startRad"], [onclick^="draaiRad"]', () => pak(ZINNEN.rad), true],
+        ['#besteltimer', () => pak(ZINNEN.countdown), true],
+        ['.modal-sluit, .btn-cancel, [onclick^="sluit"]', () => Math.random() < 0.4 ? pak(ZINNEN.sluiten) : null],
+        ['.modal-content label', () => Math.random() < 0.2 ? pak(ZINNEN.opties) : null],
         ['input, textarea, select, label', () => null],
         ['button, a, [role="button"]', () => Math.random() < 0.12 ? pak(ZINNEN.klik) : null]
     ];
@@ -332,6 +388,20 @@
             const naam = e.target.value.trim().split(/\s+/)[0];
             if (naam && naam.length >= 2 && Math.random() < 0.6) zeg(pak(ZINNEN.naam(naam)));
         }
+        if (e.target.id === 'emailInput' && e.target.value.includes('@') && Math.random() < 0.5) zeg(pak(ZINNEN.email));
+    }
+
+    // Heel veel scrollen in korte tijd? Dan zegt hij er iets van (hooguit eens per twee minuten)
+    let scrollTotaal = 0, scrollStart = 0, vorigeScrollY = scrollY, scrollGezegd = 0;
+    function bijScrollen() {
+        const nu = Date.now();
+        if (nu - scrollStart > 20000) { scrollStart = nu; scrollTotaal = 0; }
+        scrollTotaal += Math.abs(scrollY - vorigeScrollY);
+        vorigeScrollY = scrollY;
+        // Alleen als hij het ook echt zegt (niet tijdens de pauze na een andere opmerking) telt de wachttijd
+        if (!stil && scrollTotaal > 5000 && nu - scrollGezegd > 120000 && zeg(pak(ZINNEN.scrollen))) {
+            scrollGezegd = nu; scrollTotaal = 0;
+        }
     }
 
     // ---------- Niks doen ----------
@@ -363,13 +433,14 @@
         document.addEventListener('change', bijWijziging, true);
         ['pointerdown', 'keydown', 'touchstart'].forEach(t => document.addEventListener(t, bijActiviteit, { passive: true, capture: true }));
         document.addEventListener('scroll', bijActiviteit, { passive: true });
+        document.addEventListener('scroll', bijScrollen, { passive: true });
         setInterval(controleerIdle, 5000);
         setInterval(controleerPlek, 400);
         controleerPlek();
         // Eén keer per dag een begroeting
         if (!stil && lees(GROET_SLEUTEL) !== vandaag()) {
             schrijf(GROET_SLEUTEL, vandaag());
-            setTimeout(() => zeg(pak(ZINNEN.groet), { voorrang: true }), 2500);
+            setTimeout(() => zeg(groetVoorNu(), { voorrang: true }), 2500);
         }
         if (rustig()) el.classList.add('rustig');
     }
