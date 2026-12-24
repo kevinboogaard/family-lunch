@@ -1,6 +1,6 @@
 {
- "opgehaald": "2026-12-17T11:57:47.490Z",
- "geldigVanaf": "2026-12-04T17:19:25.3832821",
+ "opgehaald": "2026-12-24T12:51:27.370Z",
+ "geldigVanaf": "2026-12-23T15:40:04.8094794",
  "bron": "e-food.nl",
  "producten": [
   {
@@ -66,7 +66,7 @@
    "menuItemId": 4459980,
    "cat": "Actie",
    "sub": "Actie",
-   "name": "Milkshake seizoensmaak Mango Passie",
+   "name": "Milkshake seizoensmaak Toffee Caramel",
    "desc": "",
    "price": 3.5,
    "statiegeld": 0,
@@ -685,7 +685,7 @@
    "cat": "Frites",
    "sub": "Fritesspecials",
    "name": "Frites Pulled Chicken",
-   "desc": "met sla, rode ui, BBQ saus",
+   "desc": "met sla, rode ui, tomaat, komkommer, augurk en sesam woksaus",
    "price": 10.25,
    "statiegeld": 0,
    "vragenSetID": null,
@@ -4914,7 +4914,7 @@
    "vragenSetID": 107498,
    "vraagID": 471494,
    "vraagTekst": "Kies uw smaak!",
-   "antwoordTekst": "Seizoensmaak Mango Passie",
+   "antwoordTekst": "Seizoensmaak Toffee Caramel",
    "meerprijs": 0
   },
   {
